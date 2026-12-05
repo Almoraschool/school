@@ -1,5 +1,14 @@
 import { GraphQLClient, request } from "graphql-request";
 
+// Fix for incorrect environment detection in some libraries
+if (typeof global !== 'undefined' && (global as any).localStorage && !(global as any).localStorage.getItem) {
+  try {
+    delete (global as any).localStorage;
+  } catch (e) {
+    (global as any).localStorage = undefined;
+  }
+}
+
 const headers = {
   Authorization: `Bearer ${process.env.HYGRAPH_TOKEN}`,
 };
@@ -42,3 +51,4 @@ export async function client_query_function(query: any) {
     }
   }
 }
+

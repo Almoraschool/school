@@ -7,31 +7,43 @@ import Link from "next/link";
 
 const About = () => {
   return (
-    <section className="container pt-96 mt-10 lg:pt-64 p-5 lg:p-10 grid grid-cols-1 lg:grid-cols-2">
-      <div className="p-5 relative flex justify-center items-center">
-        <Image
-          src={"/assets/image/WhatsApp Image 2024-08-27 at 11.18.25 PM.jpeg"}
-          alt="About Image"
-          width={330}
-          height={330}
-          className="object-cover z-10 rounded-md"
-        />
-
-        <div className="absolute top-0 left-0 lg:left-32 border-2 border-dashed border-[#DB2F2F] rounded-md h-64 w-64 lg:h-80 lg:w-80 -z-10"></div>
+    <section className="container mx-auto pt-32 lg:pt-56 pb-16 lg:pb-24 px-6 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+      {/* Left Image Section */}
+      <div className="relative group">
+        {/* Dashed Border Offset Box */}
+        <div className="absolute -top-6 -left-6 w-full h-full border-2 border-dashed border-[#DB2F2F] rounded-2xl opacity-20 -z-10 group-hover:-top-8 group-hover:-left-8 transition-all duration-500"></div>
+        
+        {/* Main Image Container */}
+        <div className="relative overflow-hidden rounded-xl shadow-[0_30px_60px_rgba(0,0,0,0.1)]">
+          <Image
+            src={"/assets/image/WhatsApp Image 2024-08-27 at 11.18.25 PM.jpeg"}
+            alt="About Beersheba School"
+            width={700}
+            height={700}
+            className="w-full object-cover aspect-square scale-105 hover:scale-100 transition-transform duration-700"
+          />
+        </div>
       </div>
-      <div className="md:px-10">
-        <p
-          className={`${poppins.className} text-2xl font-medium text-[#DB2F2F]`}
-        >
-          About
-        </p>
 
-        <Heading2 title="Beersheba School" />
+      {/* Right Content Section */}
+      <div className="space-y-6">
+        {/* Badge */}
+        <div className="inline-block px-4 py-1.5 bg-[#FFEFEF] rounded-full">
+          <p className={`${poppins.className} text-[#DB2F2F] text-[10px] lg:text-xs font-bold uppercase tracking-widest`}>
+            Founded In 1993
+          </p>
+        </div>
 
-        <p className="text-gray-600 mt-5">
+        {/* Heading */}
+        <h1 className={`${poppins.className} text-[#3B2565] text-4xl lg:text-5xl font-extrabold leading-tight`}>
+          Beersheba School
+        </h1>
+
+        {/* Content Paragraph */}
+        <p className="text-gray-500 text-sm lg:text-base leading-relaxed lg:leading-loose font-medium">
           Founded in 1993, in Almora by the late Shri and Smt. N. N. D. Bhatt,
           Beersheba School has evolved from 60 students to a leading educational
-          institution. Our co-educational, English-medium  school offers diverse
+          institution. Our co-educational, English-medium school offers diverse
           courses including Humanities, Commerce, AI, Coding, Yoga, and Science.
           We boast modern facilities like state-of-the-art labs, a comprehensive
           library, and advanced computer labs. We are dedicated to holistic
@@ -39,9 +51,15 @@ const About = () => {
           to prepare students for future challenges.
         </p>
 
-        <Link href={"/about"}>
-          <Button className="mt-5">Read More</Button>
-        </Link>
+        {/* Action Button */}
+        <div className="pt-4">
+          <Link href={"/about"}>
+            <Button size="lg" className="bg-[#3B2565] hover:bg-[#2A1a49] text-white px-8 py-6 rounded-xl text-sm font-bold shadow-xl shadow-[#3B2565]/20 hover:scale-105 transition-all duration-300 gap-3">
+              Read More
+              <span className="text-lg">→</span>
+            </Button>
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -49,39 +67,3 @@ const About = () => {
 
 export default About;
 
-// import Image from "next/image";
-// import React from "react";
-// import Heading2 from "../heading2";
-// import { poppins } from "@/utils/font";
-// import { Button } from "../ui/button";
-// import Link from "next/link";
-
-// const About = () => {
-//   return (
-//     <section className="container pt-64 lg:pt-48 p-5 lg:p-10 grid grid-cols-1 lg:grid-cols-2">
-//       <div className="p-5 relative flex justify-center items-center">
-
-//         <div className="absolute top-0 left-0 lg:left-32 border-2 border-dashed border-[#DB2F2F] rounded-md h-64 w-64 lg:h-80 lg:w-80 -z-10"></div>
-//       </div>
-//       <div className="md:px-10">
-//         <p
-//           className={`${poppins.className} text-2xl font-medium text-[#DB2F2F]`}
-//         >
-//           About
-//         </p>
-
-//         <Heading2 title="Beersheba School" />
-
-//         <p className="text-gray-600 mt-5">
-
-//         </p>
-
-//         <Link href={"/about"}>
-//           <Button className="mt-5">Read More</Button>
-//         </Link>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default About;

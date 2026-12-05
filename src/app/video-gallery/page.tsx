@@ -1,6 +1,8 @@
 import { server_query_function } from "@/lib/graphql";
 import VideoGrid from "@/components/video/VideoGrid";
 
+export const revalidate = 300;
+
 // Server component
 async function Page() {
   const query = `

@@ -1,4 +1,14 @@
+// Fix for incorrect environment detection in some libraries
+if (typeof global !== 'undefined' && (global as any).localStorage && !(global as any).localStorage.getItem) {
+  try {
+    delete (global as any).localStorage;
+  } catch (e) {
+    (global as any).localStorage = undefined;
+  }
+}
+
 import type { Metadata } from "next";
+
 import "./globals.css";
 import Header from "@/components/header";
 import { latto, poppins } from "@/utils/font";
@@ -24,20 +34,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${latto.className} bg-white overflow-x-hidden`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${latto.className} bg-white overflow-x-hidden`} suppressHydrationWarning>
         <TopHeader />
         <Header />
         <Marque />
         {children}
         <Footer />
-        <div className="p-5">
-          <p className={`${poppins.className} text-center font-medium`}>
-            @Copyright 2024 All Rights Reserved
-          </p>
-          <p className={`${poppins.className} text-center font-medium`}>
-            <Link href={"https://preettech.com/"}>Developed by Preet Tech</Link>
-          </p>
+        <div className="bg-[#3B2565] text-white/90 py-4 px-4 sm:px-6 lg:px-10">
+          <div className={`${poppins.className} container mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-medium text-center sm:text-left`}>
+            <p>
+              &copy; {new Date().getFullYear()} Beersheba Senior Secondary School, Almora. All Rights Reserved.
+            </p>
+            <p className="text-white/75">
+              Design &amp; Developed By{" "}
+              <Link
+                href={"https://preettech.com/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#FF7A7A] underline underline-offset-4 transition-colors"
+              >
+                Preet Tech
+              </Link>
+            </p>
+          </div>
         </div>
       </body>
     </html>

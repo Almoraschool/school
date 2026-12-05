@@ -1,8 +1,7 @@
 import { server_query_function } from "@/lib/graphql";
 import GalleryClient from "@/components/gallery/GalleryClient";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 300;
 
 interface ImageGallery {
   heading: string;

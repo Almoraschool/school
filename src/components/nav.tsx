@@ -98,14 +98,29 @@ const Nav = () => {
         <li
           className={cn(
             "hover:text-[#DB2F2F] text-[#3B2565]",
-            path === "/disclosure"
+            path === "/registeration"
               ? "underline text-[#DB2F2F] underline-offset-8 decoration-2 decoration-[#DB2F2F]"
               : ""
           )}
         >
           Register
         </li>
+
       </Link>
+
+      <Link href={"/tc-verify"}>
+        <li
+          className={cn(
+            "hover:text-[#DB2F2F] text-[#3B2565]",
+            path === "/tc-verify"
+              ? "underline text-[#DB2F2F] underline-offset-8 decoration-2 decoration-[#DB2F2F]"
+              : ""
+          )}
+        >
+          TC Verify
+        </li>
+      </Link>
+
     </ul>
   );
 };

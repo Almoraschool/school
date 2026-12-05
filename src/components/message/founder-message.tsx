@@ -8,7 +8,7 @@ import {
 import React from "react";
 import Heading3 from "../heading3";
 import Image from "next/image";
-import { Quote, QuoteIcon, TextQuote } from "lucide-react";
+import { Quote } from "lucide-react";
 
 const FounderMessage = ({
   messages,
@@ -21,53 +21,65 @@ const FounderMessage = ({
     image: { url: string };
   }[];
 }) => {
+  if (!messages || messages.length === 0) return null;
+
   return (
-    <section className="container p-2 lg:p-10">
+    <section className="container mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
       <Tabs
         defaultValue={messages[0]?.whoseMessage}
-        className="w-full lg:flex gap-5 shadow-lg rounded-xl lg:p-10"
+        className="w-full lg:flex gap-8 bg-white border border-[#EBE4F9] shadow-sm rounded-xl p-4 sm:p-6 lg:p-10"
       >
-        <TabsList className="lg:flex flex-col h-full w-full lg:w-fit">
-          {messages?.map((message, index) => (
+        <TabsList className="lg:flex flex-col h-fit w-full lg:w-64 shrink-0 bg-[#F8F5FF] p-2 rounded-xl gap-1">
+          {messages.map((message, index) => (
             <TabsTrigger
               key={index}
               value={message?.whoseMessage}
-              className="py-3"
+              className="w-full justify-start text-left py-3 px-4 rounded-lg font-semibold text-sm text-[#3B2565] hover:bg-[#EBE4F9]/60 data-[state=active]:bg-[#3B2565] data-[state=active]:text-white transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-0"
             >
               {message?.whoseMessage}
             </TabsTrigger>
           ))}
         </TabsList>
-        {messages?.map((message, index) => (
+
+        {messages.map((message, index) => (
           <TabsContent
             value={message?.whoseMessage}
-            className="p-5 w-full"
+            className="w-full mt-6 lg:mt-0 animate-in fade-in-0 slide-in-from-bottom-2 duration-300"
             key={index}
           >
-            <div className="text-center">
+            <div className="mb-8">
               <Heading3 title={message?.whoseMessage} />
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center gap-16 mt-10">
-              <div className="bg-gray-200 px-5 lg:px-5 py-5 relative">
-                <p className="max-w-sm text-[#3B2565] text-lg">
-                  “{message?.quote}”
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 bg-[#FDFBFF] border border-[#EBE4F9] border-l-4 border-l-[#EE4D4D] rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
+                <Quote className="w-8 h-8 text-[#EE4D4D]/40" />
+                <p className="text-[#3B2565] text-lg sm:text-xl font-medium italic leading-relaxed">
+                  &ldquo;{message?.quote}&rdquo;
                 </p>
-                <p className="pt-5">{message?.authorName}</p>
+                <p className="text-sm font-bold uppercase tracking-wider text-[#EE4D4D]">
+                  — {message?.authorName}
+                </p>
               </div>
 
-              <Image
-                alt="founders"
-                src={message?.image?.url}
-                width={600}
-                height={500}
-                className="rounded w-96 h-52 object-contain"
-              />
+              {message?.image?.url && (
+                <div className="lg:col-span-5 flex justify-center">
+                  <div className="relative w-full max-w-sm aspect-[4/3] rounded-xl overflow-hidden bg-[#F8F5FF] border border-[#EBE4F9] p-2 shadow-sm">
+                    <Image
+                      alt={message?.authorName || "Leadership"}
+                      src={message.image.url}
+                      fill
+                      className="object-contain p-2"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
+
             <div
-              className="mt-10 lg:px-10 text-lg"
+              className="mt-8 text-gray-700 text-base sm:text-lg leading-relaxed space-y-4 border-t border-[#EBE4F9] pt-8"
               dangerouslySetInnerHTML={{ __html: message?.message?.html }}
-            ></div>
+            />
           </TabsContent>
         ))}
       </Tabs>

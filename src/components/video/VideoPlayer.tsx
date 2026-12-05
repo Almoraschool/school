@@ -8,8 +8,8 @@ const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
 interface VideoPlayerProps {
   url: string;
-  width: number;
-  height: number;
+  width: number | string;
+  height: number | string;
 }
 
 const VideoPlayer = ({ url, width, height }: VideoPlayerProps) => (

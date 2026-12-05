@@ -3,25 +3,27 @@ import { gql } from "graphql-request";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import AlbumLightboxGrid from "@/components/gallery/AlbumLightboxGrid";
+import { ArrowLeft, Images } from "lucide-react";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 300;
 
 const Page = async (props: { params: Promise<{ id: string }> }) => {
   const { id } = await props.params;
   const query = gql`
-  query MyQuery {
-  imageGallery(where: {id: "${id}"}) {
-    heading
-    banner {
-      url
+    query MyQuery {
+      imageGallery(where: { id: "${id}" }) {
+        heading
+        banner {
+          url
+        }
+        images {
+          url
+        }
+      }
     }
-    images {
-      url
-    }
-  }
-}
   `;
+
   const { imageGallery } = (await server_query_function(query)) as {
     imageGallery: {
       heading: string;
@@ -33,43 +35,50 @@ const Page = async (props: { params: Promise<{ id: string }> }) => {
       }>;
     };
   };
+
+  const images = imageGallery?.images || [];
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="bg-white rounded-lg  overflow-hidden">
-        <Image
-          src={imageGallery?.banner?.url}
-          alt={imageGallery?.heading}
-          width={1920}
-          height={1080}
-          className="w-full h-96 object-contain"
-        />
-        <div className="p-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+    <div className="container mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-8">
+      <div>
+        <Link
+          href="/image-gallery"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#3B2565] hover:text-[#EE4D4D] transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Photo Gallery</span>
+        </Link>
+      </div>
+
+      {/* Album Hero Banner */}
+      <div className="relative h-64 sm:h-80 lg:h-96 w-full rounded-xl overflow-hidden shadow-md border border-[#EBE4F9] bg-[#F8F5FF]">
+        {imageGallery?.banner?.url && (
+          <Image
+            src={imageGallery.banner.url}
+            alt={imageGallery?.heading || "Gallery Album"}
+            fill
+            priority
+            unoptimized
+            className="object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1E1138]/85 via-[#3B2565]/30 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
             {imageGallery?.heading}
           </h1>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {imageGallery?.images.map((image, index) => (
-              <Link
-                key={index}
-                href={image.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className="relative group overflow-hidden rounded-lg">
-                  <Image
-                    src={image.url}
-                    alt={`Gallery image ${index + 1}`}
-                    width={400}
-                    height={300}
-                    className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity duration-300"></div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold w-fit">
+            <Images className="w-3.5 h-3.5" />
+            {images.length} {images.length === 1 ? "Photo" : "Photos"}
+          </span>
         </div>
       </div>
+
+      {/* Lightbox Photo Grid */}
+      <AlbumLightboxGrid
+        images={images}
+        heading={imageGallery?.heading || "Gallery"}
+      />
     </div>
   );
 };

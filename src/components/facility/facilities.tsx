@@ -6,7 +6,7 @@ const facilitiesData = [
   {
     title: "Library",
     description:
-      "The library is well stocked with books. Additionally, subscription to newspapers and journals enhances students' knowledge, and the regular purchase of new books keeps the collection current. A diverse collection, including digital resources, would further enriches the learning experience. Comfortable reading spaces, knowledgeable library staff, and collaboration with teachers are crucial elements in fostering a positive environment. Implementing information literacy programs, organizing library events, and considering extended hours are also commendable practices that contribute to a thriving and dynamic library setting. Overall, our commitment to maintaining an engaging library bodes well for promoting a love of reading and supporting academic pursuits within the school community.",
+      "Our school library houses over 3,000 books covering academics, literature, reference materials, and competitive exam guides, along with daily newspapers and periodicals. It provides a quiet, welcoming reading space that encourages regular reading habits and independent study.",
     images: [
       "/assets/image/library.jpg",
       "/assets/image/library 2.jpg",
@@ -14,9 +14,9 @@ const facilitiesData = [
     ],
   },
   {
-    title: "Laboratory",
+    title: "Science Laboratories",
     description:
-      "The school boasts well-equipped science laboratories, integral to the curriculum's scientific components. These laboratories are extensively utilized to support hands-on learning experiences, employing practical experiments whenever feasible to enrich students' understanding of scientific concepts.",
+      "Beersheba Almora has dedicated, well-equipped Physics, Chemistry, and Biology laboratories designed as per CBSE norms. Students perform regular practical experiments under teacher supervision to connect classroom theory with hands-on scientific observation.",
     images: [
       "/assets/image/lab.jpg",
       "/assets/image/lab 1.jpg",
@@ -26,7 +26,7 @@ const facilitiesData = [
   {
     title: "Computer Lab",
     description:
-      "The school features a spacious and well-equipped computer lab, complemented by a dedicated computer lecture room. Students benefit from ample hands-on experience with computers, recognizing the contemporary demand for technological proficiency. To meet this demand, the lab is equipped with the latest hardware and software. Furthermore, the program syllabus is regularly updated to align with current technological advancements, ensuring students are well prepared for the evolving landscape of technology.",
+      "Our computer laboratory is equipped with over 70 computers and updated educational software to give students practical, hands-on training in computing, coding fundamentals, and digital literacy aligned with the CBSE curriculum.",
     images: [
       "/assets/image/computer lab.jpg",
       "/assets/image/computer 22.jpg",
@@ -36,7 +36,7 @@ const facilitiesData = [
   {
     title: "School Bus Facility",
     description:
-      "The bus routes and stops will be decided keeping in mind convenience to as many as possible. The change in bus route can be done on request of the parents, provided it does not cause any inconvenience to any body else.The student should arrive at the stop 5 minutes prior to the arrival time of the bus.Buses will not wait for the latecomers.The safety of the student till he/she boards the bus is totally parent's responsibility.",
+      "The school operates a reliable transport service covering major routes across Almora and nearby areas. Routes and stops are planned for student convenience and safety, with parents requested to ensure students arrive at their designated stop 5 minutes before the scheduled pickup time.",
     images: [
       "/assets/image/bus facility.jpg",
       "/assets/image/bus facility 1.jpg",
@@ -46,7 +46,7 @@ const facilitiesData = [
   {
     title: "Music Room",
     description:
-      "Acoustic Considerations: Proper acoustic treatment to minimize sound reflections and create an environment that enhances the quality of music production.Instruments: A variety of musical instruments based on the needs of the music program, such as pianos, guitars, drums, string instruments, and wind instruments.Music Stands: Adjustable and sturdy music stands for holding sheet music during practice and performances.Piano/Keyboard: An acoustic piano or electronic keyboard for accompaniment and practice.",
+      "Our Music Room provides students with opportunities to learn vocal and instrumental music using keyboards, guitars, tabla, harmonium, and percussion instruments, preparing them for morning assemblies, cultural celebrations, and inter-school competitions.",
     images: [
       "/assets/image/music.jpg",
       "/assets/image/music 2.jpg",
@@ -54,9 +54,9 @@ const facilitiesData = [
     ],
   },
   {
-    title: "Art Room",
+    title: "Art & Craft Room",
     description:
-      "At Beersheba School, our Art Rooms are dynamic centers where imagination knows no bounds. We provide a nurturing environment across all four branches for students to explore diverse mediums, develop technical skills, and discover their unique artistic voice. We believe that art is essential for developing critical thinking, observation skills, and emotional intelligence.",
+      "The Art & Craft Room offers a creative space where students explore drawing, painting, sketching, and craftwork. Guided by art teachers, students develop observation skills, creativity, and aesthetic expression.",
     images: [
       "/assets/image/art room.jpg",
       "/assets/image/art room 1.jpg",

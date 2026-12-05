@@ -8,74 +8,81 @@ const Uniform = () => {
       <Heading3 title="School Uniform" />
       <div className="lg:p-10">
         <p className="text-gray-600">
-          Students must come to the school in proper school uniform on all
-          occasions. All students are required to wear school uniform as per the
-          specifications given. Students must come to the school in proper
-          school uniform on all occasions.
+          Students must attend school in neat, proper school uniform on all
+          working days and school occasions, strictly following the
+          specifications below.
         </p>
 
-        <div className="overflow-x-auto">
-          <table className="w-full lg:max-w-4xl mx-auto my-10 text-[#3B2565] border-collapse min-w-[800px]">
+        <div className="overflow-x-auto lg:max-w-5xl mx-auto my-8 rounded-xl border border-[#EBE4F9] shadow-sm">
+          <table className="w-full text-[#3B2565] border-collapse min-w-[750px] text-sm sm:text-base">
             <thead>
-              <tr>
-                <th className="border-2 border-[#3B2565] py-3 px-5"></th>
-                <th className="border-2 border-[#3B2565] py-3 px-5 bg-gray-300">
+              <tr className="bg-[#3B2565] text-white">
+                <th className="py-3.5 px-5 w-44"></th>
+                <th className="py-3.5 px-5 text-left font-semibold">
                   Summer Uniform
                 </th>
-                <th className="border-2 border-[#3B2565] py-3 px-5 bg-gray-300">
+                <th className="py-3.5 px-5 text-left font-semibold">
                   Winter Uniform
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  <div className="flex justify-center items-center rounded-full p-5 bg-gray-300">
+              <tr className="border-t border-[#EBE4F9] bg-white">
+                <td className="py-5 px-5">
+                  <div className="flex justify-center items-center rounded-xl p-4 bg-[#F8F5FF] border border-[#EBE4F9]">
                     <Image
                       src={"/assets/image/man (1).svg"}
-                      alt="womenIcon"
-                      width={150}
-                      height={150}
+                      alt="Boys Uniform"
+                      width={110}
+                      height={110}
                     />
                   </div>
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  Classes I to XII - White Shirt (Short sleeves), Blue Black
-                  Pants and shorts for boys below 5&apos;height (upto Class
-                  VIII), Plain Black Shoes and Blue Black Socks with School
-                  colour stripes, School tie and belt, Blue Dastar for Sikh
-                  Boys.
+                <td className="py-5 px-5 text-gray-700 leading-relaxed">
+                  <strong>Play Group to Class XII:</strong> White short-sleeved
+                  shirt, blue-black trousers (or shorts for boys below 5&apos;
+                  height up to Class VIII), school tie and belt, plain black
+                  shoes with blue-black socks (with school-colour stripes), and
+                  blue dastar for Sikh boys.
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  Classes I to XII - White Shirt (Short sleeves), Blue Black
-                  Pants and shorts for boys below 5&apos;height (upto Class
-                  VIII), Plain Black Shoes and Blue Black Socks with School
-                  colour stripes, School tie and belt, Blue Dastar for Sikh
-                  Boys.
+                <td className="py-5 px-5 text-gray-700 leading-relaxed">
+                  <strong>Play Group to Class XII:</strong> White full-sleeved
+                  shirt, blue-black woollen trousers, school tie and belt,
+                  blue-black V-neck sweater/cardigan and navy/blue-black blazer
+                  with school crest, plain black shoes with woollen blue-black
+                  socks, and blue dastar for Sikh boys.
                 </td>
               </tr>
-              <tr>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  <div className="flex justify-center items-center rounded-full p-5 bg-gray-300">
+              <tr className="border-t border-[#EBE4F9] bg-[#FDFBFF]">
+                <td className="py-5 px-5">
+                  <div className="flex justify-center items-center rounded-xl p-4 bg-[#F8F5FF] border border-[#EBE4F9]">
                     <Image
                       src={"/assets/image/man (2).svg"}
-                      alt="womenIcon"
-                      width={150}
-                      height={150}
+                      alt="Girls Uniform"
+                      width={110}
+                      height={110}
                     />
                   </div>
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  (Class I to X) - Blue Black divided skirt and white shirt.
-                  School tie and belt, Plain Black Shoes and Blue Black
-                  Stockings. Blue ribbon/Blue hair band 1 inch wide. (Class XI
-                  and XII) Blue black salwar, light blue striped kurta.
+                <td className="py-5 px-5 text-gray-700 leading-relaxed">
+                  <strong>Play Group to Class X:</strong> White short-sleeved
+                  shirt, blue-black divided skirt, school tie and belt, plain
+                  black shoes, blue-black socks, and blue ribbon/1-inch-wide
+                  hair band.
+                  <br />
+                  <strong>Classes XI &amp; XII:</strong> Light blue striped
+                  kurta with blue-black salwar and dupatta.
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  (Class I to X) - Blue Black divided skirt and white shirt.
-                  School tie and belt, Plain Black Shoes and Blue Black
-                  Stockings. Blue ribbon/Blue hair band 1 inch wide. (Class XI
-                  and XII) Blue black salwar, light blue striped kurta.
+                <td className="py-5 px-5 text-gray-700 leading-relaxed">
+                  <strong>Play Group to Class X:</strong> White full-sleeved
+                  shirt, blue-black woollen divided skirt, school tie and belt,
+                  blue-black sweater/cardigan and blazer with school crest,
+                  blue-black woollen stockings, plain black shoes, and blue
+                  ribbon/hair band.
+                  <br />
+                  <strong>Classes XI &amp; XII:</strong> Light blue striped
+                  full-sleeved kurta, blue-black salwar, and woollen cardigan/blazer
+                  with school crest.
                 </td>
               </tr>
             </tbody>
