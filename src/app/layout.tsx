@@ -21,11 +21,73 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Beersheba Sr Sec School Almora - Leading Education Hub",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://beershebaalmora.com"),
+  title: {
+    default: "Beersheba Sr. Sec. School Almora | Best CBSE School",
+    template: "%s",
+  },
   description:
-    "Beersheba Sr Sec School in Almora excels in providing quality education with modern facilities and a focus on holistic development. Secure your child's future with us!",
-  keywords:
-    "Beersheba Senior Secondary School Almora,Beersheba Senior Secondary School, Top Almora school, Best school Almora, Beersheba school homepage, Quality education Almora, Best school near me ",
+    "Beersheba Senior Secondary School Almora (est. 1994) — top CBSE English medium co-ed school near Hira Dungri. Smart classes, AI, labs & 2027 admissions open.",
+  keywords: [
+    "Beersheba School Almora",
+    "Beersheba Senior Secondary School",
+    "best school in Almora",
+    "CBSE school in Almora",
+    "English medium school in Almora",
+    "co-educational school Almora",
+    "best CBSE school in Uttarakhand",
+    "top schools in Kumaon",
+    "school near Hira Dungri Almora",
+    "Almora school admission 2027",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Beersheba Senior Secondary School, Almora",
+    title: "Beersheba Sr. Sec. School Almora | Best CBSE School",
+    description:
+      "Beersheba Senior Secondary School Almora (est. 1994) — top CBSE English medium co-ed school near Hira Dungri. Smart classes, AI, labs & 2027 admissions open.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Beersheba Sr. Sec. School Almora | Best CBSE School",
+    description:
+      "Beersheba Senior Secondary School Almora (est. 1994) — top CBSE English medium co-ed school near Hira Dungri. Smart classes, AI, labs & 2027 admissions open.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const schoolJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "Beersheba Senior Secondary School, Almora",
+  alternateName: ["Beersheba Sr Sec School Almora", "Beersheba School Almora"],
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://beershebaalmora.com",
+  foundingDate: "1994",
+  founder: {
+    "@type": "Person",
+    name: "Shri N.N.D. Bhatt",
+  },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Near Hira Dungri",
+    addressLocality: "Almora",
+    addressRegion: "Uttarakhand",
+    addressCountry: "IN",
+  },
+  areaServed: ["Almora", "Kumaon", "Uttarakhand"],
+  identifier: {
+    "@type": "PropertyValue",
+    name: "CBSE Affiliation Number",
+    value: "3530131",
+  },
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Beersheba Educational and Social Welfare Society",
+  },
 };
 
 export default function RootLayout({
@@ -36,6 +98,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${latto.className} bg-white overflow-x-hidden`} suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolJsonLd) }}
+        />
         <TopHeader />
         <Header />
         <Marque />

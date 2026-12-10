@@ -1,0 +1,24 @@
+# Beersheba Senior Secondary School, Almora
+
+> Co-educational English-medium CBSE Senior Secondary School (Nursery to Class 12) near Hira Dungri, Almora, Uttarakhand. Established in 1994 by Shri N.N.D. Bhatt under the Beersheba Educational and Social Welfare Society.
+
+## Key Facts
+- **CBSE Affiliation Number:** 3530131 (valid till 2028)
+- **Founded:** 1994 (30+ years of excellence, 5000+ alumni)
+- **Motto:** You Learn We Educate, You Evolve We Adapt, You Grow We Build
+- **Streams (Class 11 & 12):** Science (PCM/PCB), Commerce, Humanities
+- **Facilities:** Smart classrooms, Physics/Chemistry/Biology labs, 70-computer lab, 3000+ book library, sports ground, yoga room, CCTV-secured campus, school bus transport
+- **Awards:** Hindustan Achievers Award, Amar Ujala Uday Smriti Award
+- **Sister Branches:** Beersheba Haldwani, NNDM Beershiva School Ranikhet, Beershiva School Chaukhutia
+
+## Pages
+- [Home](/): School overview, smart classes, AI & coding, and 2027-28 admissions.
+- [About Us](/about): History since 1994, founder Shri N.N.D. Bhatt, vision, mission, and awards.
+- [Academics](/academics): CBSE curriculum from Nursery to Class 12, streams, AI, coding, and yoga.
+- [Facilities](/facility): Campus infrastructure, 70-PC lab, 3000-book library, sports, and safety.
+- [Toppers](/toppers): Class 10 and Class 12 CBSE board exam toppers and merit holders.
+- [Admissions](/registeration): Online registration for 2027-28, eligibility, documents, and fee structure.
+- [Photo Gallery](/image-gallery): Campus life, annual day, Kumaon Mahotsav, and science exhibitions.
+- [News & Events](/news-event): Latest notices, PTM dates, school calendar, and achievements.
+- [Messages](/message): Principal and Founder Manager messages and guiding principles.
+- [Mandatory Disclosure](/disclosure): Official CBSE public disclosure, certificates, and staff details.

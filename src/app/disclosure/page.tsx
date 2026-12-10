@@ -1,8 +1,26 @@
+import type { Metadata } from "next";
 import Banner from "@/components/banner";
 import Heading3 from "@/components/heading3";
 import { Button } from "@/components/ui/button";
 import { server_query_function } from "@/lib/graphql";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "CBSE Mandatory Public Disclosure | Beersheba Almora",
+  description:
+    "Official CBSE Mandatory Public Disclosure for Beersheba School Almora (Affiliation #3530131 valid till 2028): certificates, fee structure, staff & SMC.",
+  keywords: [
+    "Beersheba mandatory disclosure",
+    "CBSE mandatory public disclosure",
+    "affiliation number 3530131",
+    "affiliation valid till 2028",
+    "school fee structure CBSE",
+    "school management committee",
+    "teacher qualification details",
+    "fire safety certificate school",
+  ],
+  alternates: { canonical: "/disclosure" },
+};
 
 export const dynamic = "force-dynamic";
 

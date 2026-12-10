@@ -1,7 +1,24 @@
+import type { Metadata } from "next";
 import { server_query_function } from "@/lib/graphql";
 import GalleryClient from "@/components/gallery/GalleryClient";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "Photo Gallery & Campus Life | Beersheba School Almora",
+  description:
+    "Browse Beersheba School Almora photos: annual day, Kumaon Mahotsav, science & art exhibitions, sports day, yoga, smart classes, labs & student celebrations.",
+  keywords: [
+    "Beersheba photo gallery",
+    "school photo gallery Almora",
+    "annual day photos Almora",
+    "Kumaon Mahotsav photos",
+    "sports day photos school",
+    "science exhibition photos",
+    "Beersheba student life",
+  ],
+  alternates: { canonical: "/image-gallery" },
+};
 
 interface ImageGallery {
   heading: string;
