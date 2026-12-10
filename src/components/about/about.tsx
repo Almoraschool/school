@@ -18,7 +18,7 @@ const About = () => {
           </div>
 
           <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-            Established in the heart of Almora on July 4, 1993, Beersheba Senior
+            Established in the heart of Almora on July 4, 1994, Beersheba Senior
             Secondary School began its journey under the visionary leadership of
             the late Shri and Smt. N. N. D. Bhatt with just 60 students. Their
             dedication and inspiration have been pivotal in shaping the

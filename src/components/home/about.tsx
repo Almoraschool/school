@@ -30,7 +30,7 @@ const About = () => {
         {/* Badge */}
         <div className="inline-block px-4 py-1.5 bg-[#FFEFEF] rounded-full">
           <p className={`${poppins.className} text-[#DB2F2F] text-[10px] lg:text-xs font-bold uppercase tracking-widest`}>
-            Founded In 1993
+            Founded In 1994
           </p>
         </div>
 
@@ -41,7 +41,7 @@ const About = () => {
 
         {/* Content Paragraph */}
         <p className="text-gray-500 text-sm lg:text-base leading-relaxed lg:leading-loose font-medium">
-          Founded in 1993, in Almora by the late Shri and Smt. N. N. D. Bhatt,
+          Founded in 1994, in Almora by the late Shri and Smt. N. N. D. Bhatt,
           Beersheba School has evolved from 60 students to a leading educational
           institution. Our co-educational, English-medium school offers diverse
           courses including Humanities, Commerce, AI, Coding, Yoga, and Science.

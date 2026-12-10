@@ -55,11 +55,11 @@ const formSchema = z.object({
   phoneNumber: z
     .string()
     .regex(/^[0-9]{10}$/, "Please enter a valid 10-digit mobile number."),
-  category: z.string().min(1, "Please select a category."),
+  category: z.string().optional().or(z.literal("")),
   lastSchoolName: z.string().max(100).optional().or(z.literal("")),
-  fatherOccupation: z.string().min(1, "Please select father's occupation."),
-  motherOccupation: z.string().min(1, "Please select mother's occupation."),
-  annualIncome: z.string().min(1, "Please enter annual family income.").max(30),
+  fatherOccupation: z.string().optional().or(z.literal("")),
+  motherOccupation: z.string().optional().or(z.literal("")),
+  annualIncome: z.string().max(30).optional().or(z.literal("")),
   referedBy: z.string().max(60).optional().or(z.literal("")),
 });
 
@@ -137,11 +137,11 @@ const RegisterationForm = () => {
         dob: values.dob,
         email: values.email,
         phoneNumber: values.phoneNumber,
-        category: values.category,
+        category: values.category || "N/A",
         lastSchoolName: values.lastSchoolName || "N/A",
-        fatherOccupation: values.fatherOccupation,
-        motherOccupation: values.motherOccupation,
-        annualIncome: values.annualIncome,
+        fatherOccupation: values.fatherOccupation || "N/A",
+        motherOccupation: values.motherOccupation || "N/A",
+        annualIncome: values.annualIncome || "N/A",
         referedBy: values.referedBy || "Direct",
       });
       setSubmitStatus({
