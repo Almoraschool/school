@@ -31,7 +31,7 @@ const Marque = () => {
             {announcements.map((text, idx) => (
               <Link
                 key={`${loopIndex}-${idx}`}
-                href="/registeration"
+                href="/registration"
                 className="inline-flex items-center gap-3 px-6 text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap hover:text-[#FF7A7A] transition-colors"
               >
                 <span className="w-2 h-2 rounded-full bg-[#EE4D4D] shrink-0" />

@@ -114,7 +114,7 @@ const Footer = () => {
             </p>
             <ul className="flex flex-col gap-2.5 text-sm font-medium text-gray-600">
               <li>
-                <Link href={"/registeration"} className="hover:text-[#EE4D4D] transition-colors">
+                <Link href={"/registration"} className="hover:text-[#EE4D4D] transition-colors">
                   Admissions
                 </Link>
               </li>

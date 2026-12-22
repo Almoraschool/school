@@ -33,7 +33,7 @@ const TopHeader = () => {
           </span>
           <span className="text-white/25">|</span>
           <Link
-            href="/registeration"
+            href="/registration"
             className="inline-flex items-center gap-1 bg-[#EE4D4D] hover:bg-[#d63b3b] text-white px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors"
           >
             <span>Online Registration</span>

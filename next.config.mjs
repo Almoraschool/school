@@ -19,6 +19,11 @@ const nextConfig = {
         destination: "/", // The path you want to redirect to
         permanent: true, // Set to true if the redirect is permanent (301), or false for a temporary redirect (302)
       },
+      {
+        source: "/registeration",
+        destination: "/registration",
+        permanent: true,
+      },
     ];
   },
 };

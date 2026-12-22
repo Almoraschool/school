@@ -3,7 +3,7 @@ import React from "react";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import { poppins } from "@/utils/font";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 
 const AdmissionEnquiry = () => {
   return (
@@ -33,7 +33,7 @@ const AdmissionEnquiry = () => {
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
-          <Link href={"/registeration"} className="w-full sm:w-auto">
+          <Link href={"/registration"} className="w-full sm:w-auto">
             <Button
               size="lg"
               className="w-full sm:w-auto bg-[#EE4D4D] hover:bg-[#d63b3b] text-white rounded-full px-8 py-6 text-sm font-semibold shadow-lg shadow-[#EE4D4D]/30 hover:scale-105 transition-all duration-300 gap-2"
@@ -52,7 +52,18 @@ const AdmissionEnquiry = () => {
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp Enquiry</span>
           </a>
+          <a
+            href="tel:+918273953906"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-7 py-3.5 rounded-full text-sm shadow-lg hover:scale-105 transition-all duration-300"
+          >
+            <Phone className="w-4 h-4" />
+            <span>Call Admissions</span>
+          </a>
         </div>
+
+        <p className="text-white/75 text-xs pt-1">
+          Office Hours: Mon – Sat, 8:30 AM – 2:30 PM • Admissions team responds within 1 working day.
+        </p>
       </div>
     </section>
   );

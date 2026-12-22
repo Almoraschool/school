@@ -84,7 +84,7 @@ const Slider = ({
                 </p>
 
                 <div className="flex flex-wrap justify-center items-center gap-4 pt-2">
-                  <Link href={"/registeration"}>
+                  <Link href={"/registration"}>
                     <Button
                       size="lg"
                       className="bg-[#EE4D4D] hover:bg-[#d63b3b] text-white rounded-full px-7 py-6 text-sm font-semibold shadow-lg shadow-[#EE4D4D]/30 hover:scale-105 transition-all duration-300 gap-2"

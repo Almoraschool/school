@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://beershebaalmora.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.beershebaalmora.in"),
   title: {
     default: "Beersheba Sr. Sec. School Almora | Best CBSE School",
     template: "%s",
@@ -65,7 +65,7 @@ const schoolJsonLd = {
   "@type": "School",
   name: "Beersheba Senior Secondary School, Almora",
   alternateName: ["Beersheba Sr Sec School Almora", "Beersheba School Almora"],
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://beershebaalmora.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.beershebaalmora.in",
   foundingDate: "1994",
   founder: {
     "@type": "Person",

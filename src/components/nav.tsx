@@ -42,10 +42,10 @@ const Nav = () => {
       </ul>
 
       <Link
-        href="/registeration"
+        href="/registration"
         className={cn(
           "ml-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap shadow-sm",
-          path === "/registeration"
+          path === "/registration"
             ? "bg-[#EE4D4D] text-white"
             : "bg-[#3B2565] hover:bg-[#2A1a49] text-white"
         )}

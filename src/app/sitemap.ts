@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://beershebaalmora.com";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.beershebaalmora.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/academics", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/facility", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/toppers", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/registeration", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "/registration", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/image-gallery", priority: 0.7, changeFrequency: "weekly" as const },
     { path: "/news-event", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/message", priority: 0.8, changeFrequency: "monthly" as const },
