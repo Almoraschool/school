@@ -55,12 +55,17 @@ const formSchema = z.object({
   phoneNumber: z
     .string()
     .regex(/^[0-9]{10}$/, "Please enter a valid 10-digit mobile number."),
-  category: z.string().optional().or(z.literal("")),
+  motherPhoneNumber: z
+    .string()
+    .regex(/^[0-9]{10}$/, "Please enter a valid 10-digit mobile number.")
+    .optional()
+    .or(z.literal("")),
+  category: z.string().min(1, "Please select category."),
   lastSchoolName: z.string().max(100).optional().or(z.literal("")),
-  fatherOccupation: z.string().optional().or(z.literal("")),
-  motherOccupation: z.string().optional().or(z.literal("")),
-  annualIncome: z.string().max(30).optional().or(z.literal("")),
   referedBy: z.string().max(60).optional().or(z.literal("")),
+  consent: z.boolean().refine((val) => val === true, {
+    message: "Please provide consent to submit your admission enquiry.",
+  }),
 });
 
 const classOptions = [
@@ -115,12 +120,11 @@ const RegisterationForm = () => {
       dob: "",
       email: "",
       phoneNumber: "",
+      motherPhoneNumber: "",
       category: "",
       lastSchoolName: "",
-      fatherOccupation: "",
-      motherOccupation: "",
-      annualIncome: "",
       referedBy: "",
+      consent: false,
     },
   });
 
@@ -139,9 +143,9 @@ const RegisterationForm = () => {
         phoneNumber: values.phoneNumber,
         category: values.category || "N/A",
         lastSchoolName: values.lastSchoolName || "N/A",
-        fatherOccupation: values.fatherOccupation || "N/A",
-        motherOccupation: values.motherOccupation || "N/A",
-        annualIncome: values.annualIncome || "N/A",
+        fatherOccupation: values.motherPhoneNumber ? `Mother Mobile: ${values.motherPhoneNumber}` : "N/A",
+        motherOccupation: "N/A",
+        annualIncome: "N/A",
         referedBy: values.referedBy || "Direct",
       });
       setSubmitStatus({
@@ -301,7 +305,26 @@ const RegisterationForm = () => {
                 name="phoneNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Mobile Number *</FormLabel>
+                    <FormLabel>Father&apos;s Mobile Number / WhatsApp *</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="tel"
+                        maxLength={10}
+                        placeholder="10-digit mobile number"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="motherPhoneNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Mother&apos;s Mobile Number</FormLabel>
                     <FormControl>
                       <Input
                         type="tel"
@@ -376,70 +399,6 @@ const RegisterationForm = () => {
 
               <FormField
                 control={form.control}
-                name="fatherOccupation"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Father&apos;s Occupation *</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select Father's Occupation" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {occupationOptions.map((occ) => (
-                          <SelectItem key={occ} value={occ}>
-                            {occ}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="motherOccupation"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Mother&apos;s Occupation *</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select Mother's Occupation" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {occupationOptions.map((occ) => (
-                          <SelectItem key={occ} value={occ}>
-                            {occ}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="annualIncome"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Annual Family Income *</FormLabel>
-                    <FormControl>
-                      <Input placeholder="e.g., 5,00,000" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
                 name="referedBy"
                 render={({ field }) => (
                   <FormItem>
@@ -455,6 +414,29 @@ const RegisterationForm = () => {
                 )}
               />
             </div>
+
+            <FormField
+              control={form.control}
+              name="consent"
+              render={({ field }) => (
+                <FormItem className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <div className="flex items-start gap-3">
+                    <FormControl>
+                      <input
+                        type="checkbox"
+                        checked={field.value}
+                        onChange={(e) => field.onChange(e.target.checked)}
+                        className="mt-1 h-4 w-4 rounded border-slate-300 text-[#3B2565] focus:ring-[#3B2565]"
+                      />
+                    </FormControl>
+                    <FormLabel className="text-xs sm:text-sm font-normal text-slate-600 leading-relaxed cursor-pointer">
+                      I consent to Beersheba Senior Secondary School, Almora collecting and using the information submitted in this form solely to process my admission enquiry and contact me regarding admissions.
+                    </FormLabel>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <div className="pt-2">
               <Button
@@ -525,7 +507,7 @@ const RegisterationForm = () => {
       <div className="bg-gradient-to-r from-[#3B2565] to-[#52358A] rounded-3xl p-6 sm:p-8 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
         <div className="space-y-2 max-w-2xl">
           <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">
-            Admissions Open • Session 2026-2027
+            Admissions Open • Session 2027-2028
           </span>
           <h3 className="text-2xl sm:text-3xl font-bold">
             Need Assistance with Admissions?

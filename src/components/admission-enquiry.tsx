@@ -18,7 +18,7 @@ const AdmissionEnquiry = () => {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-10 text-center text-white space-y-6 max-w-3xl">
         <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest">
-          Admissions Open • Session 2026-2027
+          Admissions Open • Session 2027-2028
         </span>
 
         <h2

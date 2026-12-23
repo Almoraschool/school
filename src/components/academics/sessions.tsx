@@ -77,7 +77,7 @@ const methodologies = [
 const Sessions = () => {
   return (
     <section className="container p-5 lg:p-10">
-      <Heading3 title="Academic Session 2026-2027" />
+      <Heading3 title="Academic Session 2027-2028" />
       <div className="lg:p-10 space-y-10">
         <p className="text-gray-600 leading-relaxed">
           At{" "}
